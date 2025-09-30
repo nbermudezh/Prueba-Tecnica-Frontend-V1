@@ -51,7 +51,7 @@ export const AppProvider = ({ children }) => {
     setUserSubscriptions(storedSubs ? JSON.parse(storedSubs) : []);
   };
 
-  // 🚀 Login
+  //Login
   const login = (username, password) => {
     const usersData = JSON.parse(localStorage.getItem("usersData")) || {};
     const localUser = usersData[username];
@@ -70,14 +70,14 @@ export const AppProvider = ({ children }) => {
     return true;
   };
 
-  // 🚪 Logout
+  //Logout
   const logout = () => {
     setCurrentUser(null);
     setTransactions([]);
     setUserSubscriptions([]);
   };
 
-  // 🔑 Cambio de contraseña
+  // Cambio de contraseña
   const changePassword = (oldPassword, newPassword) => {
     if (!currentUser || oldPassword !== currentUser.password) {
       alert("La contraseña actual es incorrecta");
@@ -90,7 +90,7 @@ export const AppProvider = ({ children }) => {
     return true;
   };
 
-  // 📌 Suscribirse a un fondo
+  //Suscribirse a un fondo
   const subscribeToFund = (fundId, notifyBy) => {
     if (!currentUser) return alert("Debe iniciar sesión");
 
@@ -122,7 +122,7 @@ export const AppProvider = ({ children }) => {
     alert(`Suscripción exitosa. Se notificó por ${notifyBy}`);
   };
 
-  // 📌 Cancelar un fondo
+  // Cancelar un fondo
   const cancelFund = (fundId) => {
     if (!currentUser) return alert("Debe iniciar sesión");
 
@@ -152,7 +152,7 @@ export const AppProvider = ({ children }) => {
     alert("Cancelación exitosa");
   };
 
-  // 🔄 Reset de datos (solo Admin)
+  //Reset de datos (solo Admin)
   const resetData = () => {
     if (!currentUser) return;
     ["saldo", "transactions", "subs"].forEach((key) =>
@@ -167,7 +167,7 @@ export const AppProvider = ({ children }) => {
     window.location.reload();
   };
 
-  // 👤 Crear usuario
+  // Crear usuario
   const createUser = (newUser) => {
     const usersData = JSON.parse(localStorage.getItem("usersData")) || {};
     if (usersData[newUser.username]) {
@@ -180,7 +180,7 @@ export const AppProvider = ({ children }) => {
     return true;
   };
 
-  // 👤 Eliminar usuario
+  // Eliminar usuario
   const deleteUser = (username) => {
     const usersData = JSON.parse(localStorage.getItem("usersData")) || {};
     if (!usersData[username]) {
