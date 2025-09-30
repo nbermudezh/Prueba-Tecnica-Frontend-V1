@@ -10,7 +10,7 @@ function App() {
 
   return (
     <div className="app">
-      {/* Si hay usuario logueado, se muestra el dashboard, si no el login */}
+      {/*si hay un usuario logueado se muestra el dashboard, si no el login*/}
       {currentUser ? (
         <div className="container">
           <Dashboard />
@@ -24,7 +24,6 @@ function App() {
   );
 }
 
-// importante: envolver App con AppProvider
 export default function Wrapper() {
   return (
     <AppProvider>
