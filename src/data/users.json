@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "username": "admin",
+    "password": "1234",
+    "role": "ADMIN",
+    "nombre": "Carlos Ramírez",
+    "correo": "admin@finanzas.com",
+    "telefono": "+57 3101234567",
+    "saldo": 500000,
+    "portafolio": []
+  },
+  {
+    "id": 2,
+    "username": "consultor",
+    "password": "abcd",
+    "role": "CONSULTOR",
+    "nombre": "María López",
+    "correo": "consultor@finanzas.com",
+    "telefono": "+57 3209876543",
+    "saldo": 0,
+    "portafolio": []
+  },
+  {
+    "id": 3,
+    "username": "cliente1",
+    "password": "pass1",
+    "role": "CLIENTE",
+    "nombre": "Andrés Torres",
+    "correo": "cliente1@correo.com",
+    "telefono": "+57 3012223344",
+    "saldo": 200000,
+    "portafolio": []
+  },
+  {
+    "id": 4,
+    "username": "cliente2",
+    "password": "pass2",
+    "role": "CLIENTE",
+    "nombre": "Laura Martínez",
+    "correo": "cliente2@correo.com",
+    "telefono": "+57 3115556677",
+    "saldo": 350000,
+    "portafolio": []
+  },
+  {
+    "id": 5,
+    "username": "cliente3",
+    "password": "pass3",
+    "role": "CLIENTE",
+    "nombre": "Pedro Gómez",
+    "correo": "cliente3@correo.com",
+    "telefono": "+57 3154442233",
+    "saldo": 150000,
+    "portafolio": []
+  }
+]
