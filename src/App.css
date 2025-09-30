@@ -1,4 +1,4 @@
-/* Reset básico */
+/*Reset basico*/
 * {
   margin: 0;
   padding: 0;
@@ -6,7 +6,7 @@
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* Fondo general */
+/*fondo general */
 .app {
   min-height: 100vh;
   display: flex;
@@ -18,7 +18,7 @@
   line-height: 1.6;
 }
 
-/* Contenedor principal */
+/*ontenedor principal*/
 .container {
   width: 100%;
   max-width: 1000px;
@@ -28,7 +28,7 @@
   box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-/* Navbar */
+/*Navbar*/
 .navbar {
   background: #2c3e50;
   padding: 12px 20px;
@@ -43,7 +43,7 @@
 .navbar h2 {
   font-size: 20px;
   font-weight: 600;
-  color: #fff; /* 👈 Forzamos blanco */
+  color: #fff;
 }
 
 .navbar button {
@@ -60,14 +60,14 @@
   background: #c0392b;
 }
 
-/* Títulos */
+/*titulos */
 h1, h2, h3 {
   margin-bottom: 15px;
   font-weight: 600;
   color: #2c3e50;
 }
 
-/* Botones */
+/*botones */
 button {
   background-color: #3498db;
   border: none;
@@ -83,7 +83,7 @@ button:hover {
   background-color: #2980b9;
 }
 
-/* Inputs */
+/* inputs*/
 input, select {
   padding: 10px;
   border-radius: 6px;
@@ -92,7 +92,7 @@ input, select {
   width: 100%;
 }
 
-/* Tablas */
+/*tablas*/
 table {
   width: 100%;
   border-collapse: collapse;
@@ -110,7 +110,7 @@ table th {
   background-color: #f1f1f1;
 }
 
-/* Cards */
+/*cards */
 .card {
   background: #fdfdfd;
   border: 1px solid #eee;
