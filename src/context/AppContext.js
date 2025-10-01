@@ -51,7 +51,7 @@ export const AppProvider = ({ children }) => {
     setUserSubscriptions(storedSubs ? JSON.parse(storedSubs) : []);
   };
 
-  //Login
+  //login
   const login = (username, password) => {
     const usersData = JSON.parse(localStorage.getItem("usersData")) || {};
     const localUser = usersData[username];
@@ -77,7 +77,7 @@ export const AppProvider = ({ children }) => {
     setUserSubscriptions([]);
   };
 
-  // Cambio de contraseña
+  //Cambio de contraseña
   const changePassword = (oldPassword, newPassword) => {
     if (!currentUser || oldPassword !== currentUser.password) {
       alert("La contraseña actual es incorrecta");
@@ -90,9 +90,16 @@ export const AppProvider = ({ children }) => {
     return true;
   };
 
-  //Suscribirse a un fondo
+  //suscribirse a un fondo
   const subscribeToFund = (fundId, notifyBy) => {
     if (!currentUser) return alert("Debe iniciar sesión");
+
+    // Validacion global: saldo mínimo requerido para suscribirse
+    if (currentUser.saldo < 500000) {
+      return alert(
+        "El saldo disponible es menor a $500.000, no puede suscribirse a ningún fondo"
+      );
+    }
 
     const fund = funds.find((f) => f.id === fundId);
     if (!fund) return;
@@ -100,6 +107,7 @@ export const AppProvider = ({ children }) => {
     if (userSubscriptions.includes(fund.id))
       return alert(`Ya está suscrito al fondo ${fund.nombre}`);
 
+    //Validacion especifica del fondo
     if (currentUser.saldo < fund.minimo)
       return alert(`No tiene saldo suficiente para el fondo ${fund.nombre}`);
 
@@ -122,7 +130,7 @@ export const AppProvider = ({ children }) => {
     alert(`Suscripción exitosa. Se notificó por ${notifyBy}`);
   };
 
-  // Cancelar un fondo
+  //Cancelar un fondo
   const cancelFund = (fundId) => {
     if (!currentUser) return alert("Debe iniciar sesión");
 
@@ -167,7 +175,7 @@ export const AppProvider = ({ children }) => {
     window.location.reload();
   };
 
-  // Crear usuario
+  //Crear usuario
   const createUser = (newUser) => {
     const usersData = JSON.parse(localStorage.getItem("usersData")) || {};
     if (usersData[newUser.username]) {
@@ -180,7 +188,7 @@ export const AppProvider = ({ children }) => {
     return true;
   };
 
-  // Eliminar usuario
+  //Eliminar usuario
   const deleteUser = (username) => {
     const usersData = JSON.parse(localStorage.getItem("usersData")) || {};
     if (!usersData[username]) {
@@ -190,7 +198,6 @@ export const AppProvider = ({ children }) => {
     delete usersData[username];
     localStorage.setItem("usersData", JSON.stringify(usersData));
 
-    // Limpiar datos asociados
     ["saldo", "transactions", "subs"].forEach((key) =>
       localStorage.removeItem(`${key}_${username}`)
     );
